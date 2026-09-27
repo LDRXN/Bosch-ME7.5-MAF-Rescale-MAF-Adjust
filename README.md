@@ -30,6 +30,8 @@ This is important because airflow capacity increases with the **area of the MAF 
 * ✅ Original BIN is never overwritten
 * ✅ Dry-run mode
 * ✅ Percentage-based scaling mode
+* ✅ Windows EXE version
+* ✅ Python version for Windows and Linux
 * ✅ Open Source
 
 ---
@@ -141,14 +143,14 @@ Current max     : 850.0 kg/h
 
 If automatic detection fails, the MLHFM address can still be provided manually using:
 
-```bash
+```text
 --offset
 ```
 
 Example:
 
 ```bash
-python3 mafadjust_fixed.py tune.bin 73 83 --offset 0x10D72
+python MAF_RESCALE.py tune.bin 73 83 --offset 0x10D72
 ```
 
 ---
@@ -175,7 +177,7 @@ This helps reduce the risk of modifying an incorrect calibration address.
 
 MLHFM values are stored using **16-bit calibration cells**.
 
-If the requested MAF scaling produces a value outside the available numeric range, the application limits the value to the maximum supported range and records a warning.
+If the requested MAF scaling produces a value outside the available numeric range, the application limits the value to the supported range and records a warning.
 
 Example:
 
@@ -189,12 +191,35 @@ Clipping warnings are also included in the generated modification log.
 
 # 🚀 Usage
 
+The repository contains two application versions:
+
+```text
+MAF_RESCALE.exe
+MAF_RESCALE.py
+```
+
+`MAF_RESCALE.exe` is intended for Windows users who do not want to install Python.
+
+`MAF_RESCALE.py` can be used on both Windows and Linux with Python installed.
+
+---
+
+# 🪟 Windows – EXE Version
+
+No Python installation is required.
+
+Open Command Prompt or PowerShell in the directory containing:
+
+```text
+MAF_RESCALE.exe
+```
+
 ## Interactive Mode
 
-Run the program without arguments:
+Run:
 
-```bash
-python3 mafadjust_fixed.py
+```cmd
+MAF_RESCALE.exe
 ```
 
 The application automatically searches the current directory for:
@@ -204,64 +229,179 @@ The application automatically searches the current directory for:
 *.ori
 ```
 
-Example:
-
-```text
-========================================================================
- ME7 MAF ADJUST - MLHFM TERMINAL GUI
-========================================================================
- Automatic MLHFM detection / MAF housing rescale / BIN + LOG output
-
-Detected BIN/ORI files in the current directory:
-
-  [ 1] test.bin  (1,048,576 bytes)
-
-  [M] Enter another path manually
-  [Q] Exit
-```
-
-After selecting the firmware, the program automatically:
-
-1. Loads the ECU firmware
-2. Searches for MLHFM
-3. Reads and validates the original MLHFM curve
-4. Displays the current maximum airflow
-5. Requests the original MAF housing diameter
-6. Requests the new MAF housing diameter
-7. Calculates the correct area ratio
-8. Rescales MLHFM
-9. Generates a modified BIN
-10. Creates a detailed modification log
+and allows you to select the firmware file from the terminal menu.
 
 ---
 
-# 🚗 Direct BIN Usage
+## Open a BIN Directly
 
-You can also start the interactive interface directly with a selected BIN:
+You can also launch the program directly with a firmware file:
 
-```bash
-python3 mafadjust_fixed.py test.bin
+```cmd
+MAF_RESCALE.exe test.bin
 ```
 
-The application will automatically search for MLHFM and request:
+The program will automatically search for MLHFM and then ask for:
 
 ```text
 Original / ORI diameter [mm]:
 New diameter [mm]:
 ```
 
+---
+
+## Full Command-Line Mode
+
 Example:
 
-```text
-Original / ORI diameter [mm]: 60
-New diameter [mm]: 73
+```cmd
+MAF_RESCALE.exe tune.bin 73 83
 ```
 
-The application then calculates:
+With a manual MLHFM address:
+
+```cmd
+MAF_RESCALE.exe tune.bin 73 83 --offset 0x10D72
+```
+
+Percentage-based scaling:
+
+```cmd
+MAF_RESCALE.exe tune.bin --percent 30 --offset 0x10D72
+```
+
+Dry run:
+
+```cmd
+MAF_RESCALE.exe tune.bin 73 83 --dry-run
+```
+
+Custom output filename:
+
+```cmd
+MAF_RESCALE.exe tune.bin 73 83 -o tune_83mm.bin
+```
+
+---
+
+# 🪟 Windows – Python Version
+
+Python 3 is required.
+
+Open Command Prompt or PowerShell in the directory containing:
 
 ```text
-Area ratio      : 1.480278
-Flow change     : +48.03 %
+MAF_RESCALE.py
+```
+
+## Interactive Mode
+
+```cmd
+python MAF_RESCALE.py
+```
+
+or, depending on the Windows Python installation:
+
+```cmd
+py MAF_RESCALE.py
+```
+
+---
+
+## Open a BIN Directly
+
+```cmd
+python MAF_RESCALE.py test.bin
+```
+
+or:
+
+```cmd
+py MAF_RESCALE.py test.bin
+```
+
+---
+
+## Full Command-Line Mode
+
+```cmd
+python MAF_RESCALE.py tune.bin 73 83
+```
+
+Manual MLHFM address:
+
+```cmd
+python MAF_RESCALE.py tune.bin 73 83 --offset 0x10D72
+```
+
+Percentage scaling:
+
+```cmd
+python MAF_RESCALE.py tune.bin --percent 30 --offset 0x10D72
+```
+
+Dry run:
+
+```cmd
+python MAF_RESCALE.py tune.bin 73 83 --dry-run
+```
+
+---
+
+# 🐧 Linux – Python Version
+
+Python 3 is required.
+
+Open a terminal in the directory containing:
+
+```text
+MAF_RESCALE.py
+```
+
+## Interactive Mode
+
+```bash
+python3 MAF_RESCALE.py
+```
+
+---
+
+## Open a BIN Directly
+
+```bash
+python3 MAF_RESCALE.py test.bin
+```
+
+---
+
+## Full Command-Line Mode
+
+```bash
+python3 MAF_RESCALE.py tune.bin 73 83
+```
+
+Manual MLHFM address:
+
+```bash
+python3 MAF_RESCALE.py tune.bin 73 83 --offset 0x10D72
+```
+
+Percentage scaling:
+
+```bash
+python3 MAF_RESCALE.py tune.bin --percent 30 --offset 0x10D72
+```
+
+Dry run:
+
+```bash
+python3 MAF_RESCALE.py tune.bin 73 83 --dry-run
+```
+
+Custom output filename:
+
+```bash
+python3 MAF_RESCALE.py tune.bin 73 83 -o tune_83mm.bin
 ```
 
 ---
@@ -300,67 +440,7 @@ test_MAF_60-73mm.log
 
 The original firmware file is **never overwritten**.
 
-If a file with the same output filename already exists, the application automatically adds a timestamp to the new filename.
-
----
-
-# 💻 Advanced Command-Line Usage
-
-The program can also operate entirely from command-line arguments.
-
-### MAF Housing Rescale
-
-```bash
-python3 mafadjust_fixed.py tune.bin 73 83
-```
-
----
-
-### Manual MLHFM Address
-
-```bash
-python3 mafadjust_fixed.py tune.bin 73 83 --offset 0x10D72
-```
-
----
-
-### Percentage-Based Scaling
-
-Instead of entering MAF housing diameters, MLHFM can be scaled directly by a specified percentage:
-
-```bash
-python3 mafadjust_fixed.py tune.bin --percent 30 --offset 0x10D72
-```
-
-This applies:
-
-```text
-+30% airflow scaling
-```
-
----
-
-### Custom Output Filename
-
-```bash
-python3 mafadjust_fixed.py tune.bin 73 83 -o tune_83mm.bin
-```
-
----
-
-### Dry Run
-
-The dry-run option calculates and verifies the modification without writing a new BIN file:
-
-```bash
-python3 mafadjust_fixed.py tune.bin 73 83 --dry-run
-```
-
-or:
-
-```bash
-python3 mafadjust_fixed.py tune.bin 73 83 -n
-```
+If a file with the same output filename already exists, the application automatically adds a timestamp to prevent accidental replacement.
 
 ---
 
